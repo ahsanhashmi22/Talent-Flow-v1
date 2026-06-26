@@ -1,0 +1,8 @@
+- [ ] Confirm git is installed and initialized
+- [ ] Create/verify a .gitignore (exclude venv/, __pycache__/, *.db, secrets)
+- [ ] Stage changes: git add .
+- [ ] Commit changes: git commit -m "Initial commit"
+- [ ] Create GitHub repo (no README)
+- [ ] Link remote: git remote add origin <repo-url>
+- [ ] Push: git push -u origin main
+- [ ] Verify files appear on GitHub

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow AI - Admin Portal</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+
+<body>
+  <aside class="sidebar" aria-label="Admin navigation">
+    <a class="brand" href="#dashboard" aria-label="TalentFlow AI dashboard">
+      <span class="brand-mark">TF</span>
+      <span>
+        <strong>TalentFlow AI</strong>
+        <small>Smart HR Admin</small>
+      </span>
+    </a>
+
+    <nav>
+      <a class="nav-link active" href="#dashboard"><span>DB</span>Dashboard</a>
+      <a class="nav-link" href="#employees"><span>EM</span>Employees</a>
+      <a class="nav-link" href="#attendance"><span>AT</span>Attendance & Leave</a>
+      <a class="nav-link" href="#payroll"><span>PY</span>Payroll</a>
+      <a class="nav-link" href="#performance"><span>PF</span>Performance</a>
+      <a class="nav-link" href="#recruitment"><span>RC</span>Recruitment</a>
+      <a class="nav-link" href="#resume"><span>AI</span>AI Screening</a>
+      <a class="nav-link" href="#training"><span>LD</span>Training</a>
+      <a class="nav-link" href="#analytics"><span>AN</span>Analytics</a>
+      <a class="nav-link" href="#assistant"><span>AS</span>AI Assistant</a>
+      <a class="nav-link" href="#settings"><span>ST</span>Settings</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Admin command center</p>
+        <h1>Smart HR Management Portal</h1>
+      </div>
+      <div class="topbar-actions">
+        <label class="search" for="globalSearch">
+          <span>Search</span>
+          <input id="globalSearch" type="search" placeholder="Employee, department, case ID">
+        </label>
+        <button class="button ghost" type="button">Export</button>
+        <button class="button primary" id="addEmpBtnTop" type="button">Add Employee</button>
+      </div>
+    </header>
+
+    <section class="page-section active" id="dashboard">
+      <div class="section-header">
+        <div>
+          <h2>Executive Dashboard</h2>
+          <p>Live workforce health, risk signals, payroll readiness, and AI recommendations.</p>
+        </div>
+        <button class="button secondary" type="button">Run AI Audit</button>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="metric-label">Total Employees</span>
+          <strong>120</strong>
+          <small class="trend up">+8 this quarter</small>
+        </article>
+        <article class="kpi-card">
+          <span class="metric-label">Attendance Rate</span>
+          <strong>92%</strong>
+          <small class="trend up">+3.4% vs last month</small>
+        </article>
+        <article class="kpi-card warning">
+          <span class="metric-label">Attrition Risk</span>
+          <strong>8%</strong>
+          <small class="trend down">3 high-risk employees</small>
+        </article>
+        <article class="kpi-card">
+          <span class="metric-label">Payroll Ready</span>
+          <strong>96%</strong>
+          <small class="trend up">4 records need review</small>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel wide">
+          <div class="panel-header">
+            <h3>AI Workforce Insights</h3>
+            <span class="status-pill success">Updated 5 min ago</span>
+          </div>
+          <div class="insight-list">
+            <div class="insight-item high">
+              <span class="signal"></span>
+              <div>
+                <strong>Retention alert in Engineering</strong>
+                <p>Two senior developers show reduced engagement and overtime spikes. Suggested action: schedule manager
+                  check-ins this week.</p>
+              </div>
+            </div>
+            <div class="insight-item medium">
+              <span class="signal"></span>
+              <div>
+                <strong>Leave load trending up</strong>
+                <p>Customer support leave requests are 18% above normal. Review staffing for the next payroll cycle.</p>
+              </div>
+            </div>
+            <div class="insight-item low">
+              <span class="signal"></span>
+              <div>
+                <strong>Hiring pipeline is healthy</strong>
+                <p>AI screening found 14 strong candidates for product roles with an average match score of 86%.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Today</h3>
+            <span class="status-pill">14 Jun</span>
+          </div>
+          <div class="stacked-stats">
+            <span><strong>110</strong> Present</span>
+            <span><strong>5</strong> Absent</span>
+            <span><strong>5</strong> On leave</span>
+            <span><strong>15</strong> Interviews</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="employees">
+      <div class="section-header">
+        <div>
+          <h2>Employee Management</h2>
+          <p>Manage profiles, employment status, compensation, and AI risk flags.</p>
+        </div>
+        <button class="button primary" id="addEmpBtnSec" type="button">Add New Employee</button>
+      </div>
+      <div class="table-toolbar">
+        <input type="search" placeholder="Filter employees">
+        <select>
+          <option>All Departments</option>
+          <option>HR</option>
+          <option>Engineering</option>
+          <option>Sales</option>
+        </select>
+        <select>
+          <option>All Statuses</option>
+          <option>Active</option>
+          <option>On Leave</option>
+          <option>Probation</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Salary</th>
+              <th>Performance</th>
+              <th>AI Risk</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>101</td>
+              <td>Ahsan Ali</td>
+              <td>HR</td>
+              <td>PKR 80,000</td>
+              <td>4.3 / 5</td>
+              <td><span class="status-pill success">Low</span></td>
+              <td><button class="text-button">View</button><button class="text-button">Edit</button></td>
+            </tr>
+            <tr>
+              <td>108</td>
+              <td>Sara Khan</td>
+              <td>Engineering</td>
+              <td>PKR 175,000</td>
+              <td>4.7 / 5</td>
+              <td><span class="status-pill warning">Medium</span></td>
+              <td><button class="text-button">View</button><button class="text-button">Edit</button></td>
+            </tr>
+            <tr>
+              <td>113</td>
+              <td>Bilal Ahmed</td>
+              <td>Sales</td>
+              <td>PKR 95,000</td>
+              <td>3.6 / 5</td>
+              <td><span class="status-pill danger">High</span></td>
+              <td><button class="text-button">View</button><button class="text-button">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="page-section" id="attendance">
+      <div class="section-header">
+        <div>
+          <h2>Attendance & Leave</h2>
+          <p>Track daily status, approve leave, and detect absence patterns.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="attendanceForm">
+          <h3>Mark Attendance</h3>
+          <label>Employee ID<input type="text" id="attendanceEmpId" placeholder="Enter ID" required></label>
+          <label>Date<input type="date" id="attendanceDate" required></label>
+          <label>Status
+            <select id="attendanceStatus">
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+              <option value="Leave">Leave</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Save Attendance</button>
+        </form>
+        <article class="panel">
+          <h3>AI Leave Summary</h3>
+          <div class="stacked-stats">
+            <span><strong>110</strong> Present today</span>
+            <span><strong>5</strong> Absent today</span>
+            <span><strong>12</strong> Leave requests pending</span>
+            <span><strong>2</strong> Pattern alerts</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="payroll">
+      <div class="section-header">
+        <div>
+          <h2>Payroll</h2>
+          <p>Review salary status, deductions, approvals, and payroll exceptions.</p>
+        </div>
+        <button class="button secondary" type="button">Generate Payroll</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Gross Salary</th>
+              <th>Deductions</th>
+              <th>Status</th>
+              <th>AI Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>101</td>
+              <td>Ahsan Ali</td>
+              <td>PKR 80,000</td>
+              <td>PKR 4,500</td>
+              <td>Paid</td>
+              <td><span class="status-pill success">Clear</span></td>
+            </tr>
+            <tr>
+              <td>108</td>
+              <td>Sara Khan</td>
+              <td>PKR 175,000</td>
+              <td>PKR 8,000</td>
+              <td>Pending</td>
+              <td><span class="status-pill warning">Review overtime</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="page-section" id="performance">
+      <div class="section-header">
+        <div>
+          <h2>Performance Management</h2>
+          <p>Monitor goals, appraisal scores, manager notes, and coaching recommendations.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="performanceForm">
+          <h3>Update Review</h3>
+          <label>Employee ID<input type="text" id="performanceEmpId" placeholder="Employee ID" required></label>
+          <label>Performance Score<input type="number" id="performanceScore" min="1" max="5" step="0.1"
+              placeholder="4.2" required></label>
+          <label>Manager Notes<textarea id="performanceNotes" rows="4"
+              placeholder="Key achievements and development points"></textarea></label>
+          <button class="button primary" type="submit">Save Review</button>
+        </form>
+        <article class="panel">
+          <h3>AI Coaching Suggestions</h3>
+          <div class="insight-list compact">
+            <div class="insight-item low"><span class="signal"></span>
+              <p>Recommend leadership training for 9 high-potential employees.</p>
+            </div>
+            <div class="insight-item medium"><span class="signal"></span>
+              <p>Sales target variance suggests coaching for pipeline discipline.</p>
+            </div>
+            <div class="insight-item high"><span class="signal"></span>
+              <p>One team has repeated missed review cycles; escalate to HRBP.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="recruitment">
+      <div class="section-header">
+        <div>
+          <h2>Recruitment</h2>
+          <p>Post jobs, manage applicants, interviews, and AI candidate ranking.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="jobForm">
+          <h3>Post Job</h3>
+          <label>Job Title<input type="text" id="jobTitle" placeholder="Senior HR Analyst" required></label>
+          <label>Description<textarea id="jobDesc" rows="5"
+              placeholder="Role responsibilities, skills, and requirements" required></textarea></label>
+          <button class="button primary" type="submit">Publish Job</button>
+        </form>
+        <article class="panel">
+          <h3>Pipeline Snapshot</h3>
+          <div class="stacked-stats">
+            <span><strong>4</strong> Open positions</span>
+            <span><strong>120</strong> Applicants</span>
+            <span><strong>15</strong> Interviews scheduled</span>
+            <span><strong>86%</strong> Best AI match score</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="resume">
+      <div class="section-header">
+        <div>
+          <h2>AI Resume Screening</h2>
+          <p>Upload a resume and generate a structured fit summary for HR review.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="resumeForm">
+          <h3>Candidate Analysis</h3>
+          <label>Role<input type="text" id="resumeRole" placeholder="Product Manager"></label>
+          <label>Upload Resume<input type="file" id="resumeFile"></label>
+          <button class="button primary" type="submit">Analyze Resume</button>
+        </form>
+        <article class="panel result-panel" id="resumeResult">
+          <h3>AI Result</h3>
+          <p>Upload a resume to see match score, strengths, gaps, and interview questions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="training">
+      <div class="section-header">
+        <div>
+          <h2>Training & Development</h2>
+          <p>Plan learning paths from skills gaps, goals, and performance reviews.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="trainingForm">
+          <h3>Schedule Training</h3>
+          <label>Course Title<input type="text" id="trainingTitle" placeholder="People Analytics Basics"
+              required></label>
+          <label>Trainer<input type="text" id="trainingTrainer" placeholder="Trainer name" required></label>
+          <label>Audience<select id="trainingAudience">
+              <option value="All Employees">All Employees</option>
+              <option value="Managers">Managers</option>
+              <option value="HR Team">HR Team</option>
+            </select></label>
+          <button class="button primary" type="submit">Schedule</button>
+        </form>
+        <article class="panel">
+          <h3>Learning Health</h3>
+          <div class="stacked-stats">
+            <span><strong>3</strong> Active courses</span>
+            <span><strong>45</strong> Enrolled employees</span>
+            <span><strong>4.5 / 5</strong> Average feedback</span>
+            <span><strong>11</strong> Skill gaps detected</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="analytics">
+      <div class="section-header">
+        <div>
+          <h2>Analytics & KPIs</h2>
+          <p>Workforce KPIs with predictive signals for better HR decisions.</p>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <article class="panel">
+          <h3>Department Headcount</h3>
+          <div class="bar-chart" aria-label="Department headcount chart">
+            <span style="--value: 75%"><b>Engineering</b></span>
+            <span style="--value: 55%"><b>Sales</b></span>
+            <span style="--value: 42%"><b>Operations</b></span>
+            <span style="--value: 32%"><b>HR</b></span>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>Prediction Summary</h3>
+          <div class="stacked-stats">
+            <span><strong>78%</strong> Productivity index</span>
+            <span><strong>3.2 yrs</strong> Average tenure</span>
+            <span><strong>8%</strong> Attrition prediction</span>
+            <span><strong>91%</strong> Policy compliance</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="assistant">
+      <div class="section-header">
+        <div>
+          <h2>AI Assistant</h2>
+          <p>Ask HR policy, payroll, recruitment, or workforce analytics questions.</p>
+        </div>
+      </div>
+      <div class="assistant-shell">
+        <div class="chat-box" id="chatBox">
+          <div class="message assistant">Hi. Ask me for leave trends, hiring summaries, payroll exceptions, or employee
+            risk signals.</div>
+        </div>
+        <form class="assistant-form" id="assistantForm">
+          <input id="assistantInput" type="text" placeholder="Example: Which employees need retention follow-up?">
+          <button class="button primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-section" id="settings">
+      <div class="section-header">
+        <div>
+          <h2>Settings</h2>
+          <p>Control account security, notification channels, and AI permissions.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="passwordForm">
+          <h3>Security</h3>
+          <label>Change Password<input type="password" id="newPasswordInput" placeholder="New password"
+              required></label>
+          <button class="button primary" type="submit">Update Password</button>
+        </form>
+        <form class="panel form-panel" id="preferencesForm">
+          <h3>Preferences</h3>
+          <label>Notifications<select id="prefNotifications">
+              <option value="Email">Email</option>
+              <option value="SMS">SMS</option>
+              <option value="Push">Push</option>
+            </select></label>
+          <label>AI Data Access<select id="prefAiAccess">
+              <option value="HR analytics only">HR analytics only</option>
+              <option value="Full admin access">Full admin access</option>
+              <option value="Disabled">Disabled</option>
+            </select></label>
+          <button class="button primary" type="submit">Save Settings</button>
+        </form>
+      </div>
+    </section>
+    <!-- Add Employee Modal -->
+    <div id="addEmployeeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add New Employee</h2>
+          <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+        </div>
+        <form id="addEmployeeForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newUsername">Username *</label>
+              <input type="text" id="newUsername" required placeholder="e.g. sara1">
+            </div>
+            <div class="form-group">
+              <label for="newPassword">Password</label>
+              <input type="password" id="newPassword" placeholder="Default: 123">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newName">Full Name *</label>
+              <input type="text" id="newName" required placeholder="e.g. Sara Khan">
+            </div>
+            <div class="form-group">
+              <label for="newEmail">Email *</label>
+              <input type="email" id="newEmail" required placeholder="e.g. sara@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newRole">Role</label>
+              <select id="newRole">
+                <option value="employee">Employee</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newDepartment">Department</label>
+              <select id="newDepartment">
+                <option value="HR">HR</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Sales">Sales</option>
+                <option value="Product">Product</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newDesignation">Designation</label>
+              <input type="text" id="newDesignation" placeholder="e.g. Senior Developer">
+            </div>
+            <div class="form-group">
+              <label for="newSalary">Salary (PKR)</label>
+              <input type="number" id="newSalary" placeholder="e.g. 175000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newPhone">Phone</label>
+              <input type="text" id="newPhone" placeholder="e.g. +923001234567">
+            </div>
+            <div class="form-group">
+              <label for="newLocation">Office Location</label>
+              <input type="text" id="newLocation" placeholder="e.g. Lahore Office">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="button ghost" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="button primary">Create Employee</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

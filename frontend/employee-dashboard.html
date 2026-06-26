@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow AI - Employee Portal</title>
+  <link rel="stylesheet" href="employee.css">
+  <script src="employee.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Employee navigation">
+    <a class="brand" href="#profile" aria-label="TalentFlow AI employee home">
+      <span class="brand-mark">TF</span>
+      <span>
+        <strong>TalentFlow AI</strong>
+        <small>Employee Portal</small>
+      </span>
+    </a>
+
+    <nav>
+      <a class="nav-link active" href="#profile"><span>ME</span>My Profile</a>
+      <a class="nav-link" href="#attendance"><span>AT</span>Attendance</a>
+      <a class="nav-link" href="#leave"><span>LV</span>Leave</a>
+      <a class="nav-link" href="#performance"><span>PF</span>Performance</a>
+      <a class="nav-link" href="#payroll"><span>PY</span>Payroll</a>
+      <a class="nav-link" href="#training"><span>LD</span>Learning</a>
+      <a class="nav-link" href="#notifications"><span>NT</span>Notifications</a>
+      <a class="nav-link" href="#assistant"><span>AI</span>AI Assistant</a>
+      <a class="nav-link" href="#settings"><span>ST</span>Settings</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Employee self-service</p>
+        <h1>Welcome back, Ahsan</h1>
+        <p>Your personal HR dashboard for attendance, leave, payroll, goals, and AI support.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="button ghost" type="button">Download Profile</button>
+        <button class="button primary" type="button">Request HR Help</button>
+      </div>
+    </header>
+
+    <section class="page-section active" id="profile">
+      <div class="profile-hero">
+        <div class="avatar">AA</div>
+        <div>
+          <h2>Ahsan Ali</h2>
+          <p>HR Specialist, People Operations</p>
+          <div class="profile-tags">
+            <span>Employee ID 101</span>
+            <span>Lahore Office</span>
+            <span>Active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="metric-label">Attendance</span>
+          <strong>92%</strong>
+          <small>22 present days</small>
+        </article>
+        <article class="kpi-card">
+          <span class="metric-label">Leave Balance</span>
+          <strong>11</strong>
+          <small>Annual days left</small>
+        </article>
+        <article class="kpi-card">
+          <span class="metric-label">Performance</span>
+          <strong>4.2</strong>
+          <small>Current rating</small>
+        </article>
+        <article class="kpi-card">
+          <span class="metric-label">Learning</span>
+          <strong>2</strong>
+          <small>Active courses</small>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel wide">
+          <div class="panel-header">
+            <h3>AI Personal Insights</h3>
+            <span class="status-pill success">Updated today</span>
+          </div>
+          <div class="insight-list">
+            <div class="insight-item low"><span class="signal"></span><p>Your attendance pattern is stable and above team average.</p></div>
+            <div class="insight-item medium"><span class="signal"></span><p>Two goals are due this month. Add progress notes before the manager review.</p></div>
+            <div class="insight-item low"><span class="signal"></span><p>Recommended learning path: HR analytics and payroll compliance basics.</p></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>Quick Actions</h3>
+          <div class="quick-actions">
+            <button class="button secondary" type="button">Apply Leave</button>
+            <button class="button ghost" type="button">View Payslip</button>
+            <button class="button ghost" type="button">Update Profile</button>
+            <button class="button ghost" type="button">Open Goals</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="attendance">
+      <div class="section-header">
+        <div>
+          <h2>Attendance</h2>
+          <p>Check in, check out, and review monthly attendance health.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <article class="panel check-card">
+          <h3>Today</h3>
+          <p class="clock" id="clock">--:--</p>
+          <p class="muted">Shift: 09:00 AM - 06:00 PM</p>
+          <div class="button-row">
+            <button class="button primary" id="checkInBtn" type="button">Check In</button>
+            <button class="button ghost" id="checkOutBtn" type="button">Check Out</button>
+          </div>
+          <p class="status-note" id="attendanceStatus">No attendance action recorded yet.</p>
+        </article>
+        <article class="panel">
+          <h3>This Month</h3>
+          <div class="stacked-stats">
+            <span><strong>22</strong> Present days</span>
+            <span><strong>2</strong> Absent days</span>
+            <span><strong>3</strong> Leave days</span>
+            <span><strong>96%</strong> On-time check-ins</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="leave">
+      <div class="section-header">
+        <div>
+          <h2>Leave Application</h2>
+          <p>Submit leave requests and see AI guidance before applying.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="leaveForm">
+          <h3>Apply for Leave</h3>
+          <label>Leave Type<select id="leaveType"><option value="Casual">Casual</option><option value="Sick">Sick</option><option value="Annual">Annual</option><option value="Work from home">Work from home</option></select></label>
+          <label>From<input type="date" id="leaveFrom" required></label>
+          <label>To<input type="date" id="leaveTo" required></label>
+          <label>Reason<textarea id="leaveReason" rows="4" placeholder="Add a short reason" required></textarea></label>
+          <button class="button primary" type="submit">Submit Request</button>
+        </form>
+        <article class="panel" id="leaveSummary">
+          <h3>Leave Balance</h3>
+          <div class="stacked-stats">
+            <span><strong>11</strong> Annual days</span>
+            <span><strong>5</strong> Sick days</span>
+            <span><strong>1</strong> Pending request</span>
+            <span><strong>5</strong> Approved leaves</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section" id="performance">
+      <div class="section-header">
+        <div>
+          <h2>Performance Dashboard</h2>
+          <p>Track ratings, goals, feedback, and AI coaching suggestions.</p>
+        </div>
+      </div>
+      <div class="kpi-grid three">
+        <article class="kpi-card"><span class="metric-label">Current Rating</span><strong>4.2</strong><small>Out of 5</small></article>
+        <article class="kpi-card"><span class="metric-label">Goals Achieved</span><strong>85%</strong><small>On track</small></article>
+        <article class="kpi-card"><span class="metric-label">Next Review</span><strong>18</strong><small>Days remaining</small></article>
+      </div>
+      <article class="panel">
+        <h3>Goal Progress</h3>
+        <div class="progress-list">
+          <div><span>Improve onboarding response time</span><b style="--value: 78%"></b></div>
+          <div><span>Complete HR analytics course</span><b style="--value: 64%"></b></div>
+          <div><span>Policy documentation updates</span><b style="--value: 90%"></b></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="page-section" id="payroll">
+      <div class="section-header">
+        <div>
+          <h2>Payroll</h2>
+          <p>View salary, bonus, deductions, and payslip status.</p>
+        </div>
+        <button class="button secondary" type="button">Download Payslip</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Month</th><th>Gross Salary</th><th>Deductions</th><th>Bonus</th><th>Net Pay</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>June 2026</td><td>PKR 80,000</td><td>PKR 4,500</td><td>PKR 10,000</td><td>PKR 85,500</td><td><span class="status-pill warning">Processing</span></td></tr>
+            <tr><td>May 2026</td><td>PKR 80,000</td><td>PKR 4,500</td><td>PKR 0</td><td>PKR 75,500</td><td><span class="status-pill success">Paid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="page-section" id="training">
+      <div class="section-header">
+        <div>
+          <h2>Training & Development</h2>
+          <p>Continue courses, earn certificates, and follow AI learning recommendations.</p>
+        </div>
+        <button class="button primary" type="button">Browse Courses</button>
+      </div>
+      <div class="course-grid">
+        <article class="panel course-card"><span>Active</span><h3>HR Analytics Basics</h3><p>64% complete</p><b style="--value: 64%"></b></article>
+        <article class="panel course-card"><span>Recommended</span><h3>Payroll Compliance</h3><p>Suggested by AI based on your role.</p><b style="--value: 20%"></b></article>
+        <article class="panel course-card"><span>Completed</span><h3>Employee Relations</h3><p>Certificate earned.</p><b style="--value: 100%"></b></article>
+      </div>
+    </section>
+
+    <section class="page-section" id="notifications">
+      <div class="section-header">
+        <div>
+          <h2>Notifications</h2>
+          <p>Company updates, approvals, reminders, and HR announcements.</p>
+        </div>
+      </div>
+      <article class="panel notification-list">
+        <div><strong>Company meeting on Monday</strong><p>All employees are invited to the monthly town hall at 10:00 AM.</p></div>
+        <div><strong>HR policy updated</strong><p>Remote work approval rules were updated. Review the new policy in the HR center.</p></div>
+        <div><strong>Annual dinner scheduled</strong><p>RSVP by Friday so the admin team can finalize arrangements.</p></div>
+      </article>
+    </section>
+
+    <section class="page-section" id="assistant">
+      <div class="section-header">
+        <div>
+          <h2>AI Assistant</h2>
+          <p>Ask about leave balance, salary slips, attendance, goals, or HR policy.</p>
+        </div>
+      </div>
+      <div class="assistant-shell">
+        <div class="chat-box" id="chatBox">
+          <div class="message assistant">Hi Ahsan. I can help with leave balance, attendance, payslips, training, and HR policy questions.</div>
+        </div>
+        <form class="assistant-form" id="assistantForm">
+          <input id="assistantInput" type="text" placeholder="Example: How many annual leaves do I have left?">
+          <button class="button primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-section" id="settings">
+      <div class="section-header">
+        <div>
+          <h2>Settings</h2>
+          <p>Manage account security, notification preferences, and privacy controls.</p>
+        </div>
+      </div>
+      <div class="split-layout">
+        <form class="panel form-panel" id="passwordForm">
+          <h3>Security</h3>
+          <label>Change Password<input type="password" id="newPasswordInput" placeholder="New password" required></label>
+          <button class="button primary" type="submit">Update Password</button>
+        </form>
+        <form class="panel form-panel" id="preferencesForm">
+          <h3>Preferences</h3>
+          <label>Notifications<select id="prefNotifications"><option value="Email">Email</option><option value="SMS">SMS</option><option value="Push">Push</option></select></label>
+          <label>Profile Visibility<select id="prefVisibility"><option value="HR and manager only">HR and manager only</option><option value="Department only">Department only</option><option value="Private">Private</option></select></label>
+          <button class="button primary" type="submit">Save Settings</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

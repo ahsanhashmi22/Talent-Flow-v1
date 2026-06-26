@@ -1,0 +1,7 @@
+TalentFlowAI_backend/
+│── main.py          # FastAPI entry point
+│── database.py      # DB connection
+│── models/          # SQLAlchemy models
+│── routes/          # API routes (employees, payroll, etc.)
+│── services/        # Business logic
+│── requirements.txt # Dependencies
